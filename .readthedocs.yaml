@@ -1,0 +1,30 @@
+# Read the Docs configuration file
+# See https://docs.readthedocs.io/en/stable/config-file/v2.html for details
+
+# Required
+version: 2
+
+# Redirect to new docs at github.com/Yug-dev0/EnvForge
+build:
+  os: ubuntu-24.04
+  tools:
+    python: "3.12"
+  commands:
+    - mkdir -p $READTHEDOCS_OUTPUT/html
+    - |
+      cat > "$READTHEDOCS_OUTPUT/html/index.html" <<'EOF'
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+          <meta charset="UTF-8">
+          <meta http-equiv="refresh" content="0; url=https://github.com/Yug-dev0/EnvForge">
+          <link rel="canonical" href="https://github.com/Yug-dev0/EnvForge">
+          <title>Redirecting to Verifiers Documentation</title>
+      </head>
+      <body>
+          <p>Verifiers is a library of modular components for creating train-ready RL environments and evaluations.</p>
+          <p>The documentation has moved to <a href="https://github.com/Yug-dev0/EnvForge">github.com/Yug-dev0/EnvForge</a>.</p>
+          <p>You should be redirected automatically. If not, <a href="https://github.com/Yug-dev0/EnvForge">click here</a>.</p>
+      </body>
+      </html>
+      EOF
